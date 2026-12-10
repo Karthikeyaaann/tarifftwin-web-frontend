@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TariffTwin | India Palm Oil Tariff Simulation Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div>
+        <h1>TariffTwin Policy Simulator</h1>
+        <p class="subtitle">Quantifying Tariff-Driven Volatility in India's Palm Oil Import Landscape</p>
+      </div>
+      <div class="nav-badges">
+        <span class="badge">LightGBM Engine (R² = 0.962)</span>
+        <span class="badge badge-outline">24 Economic Features</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Left Panel: Macroeconomic & Statutory Tariff Controls -->
+    <section class="card controls-card" aria-labelledby="sim-controls-title">
+      <h2 id="sim-controls-title">Macroeconomic & Tariff Inputs</h2>
+      <form id="tarifftwin-form">
+        <div class="form-group">
+          <div class="label-row">
+            <label for="bcd-rate">Basic Customs Duty (BCD)</label>
+            <output id="bcd-output" for="bcd-rate">15.0%</output>
+          </div>
+          <input type="range" id="bcd-rate" min="0" max="35" step="0.5" value="15" />
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="cpo-price">Global CPO CIF Price ($/MT)</label>
+            <output id="cpo-output" for="cpo-price">$920</output>
+          </div>
+          <input type="range" id="cpo-price" min="650" max="1450" step="10" value="920" />
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="usd-inr">USD / INR Exchange Rate (₹)</label>
+            <output id="fx-output" for="usd-inr">₹84.50</output>
+          </div>
+          <input type="range" id="usd-inr" min="78" max="92" step="0.25" value="84.5" />
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="cpi-inflation">Domestic CPI Inflation (%)</label>
+            <output id="cpi-output" for="cpi-inflation">5.2%</output>
+          </div>
+          <input type="range" id="cpi-inflation" min="2" max="10" step="0.1" value="5.2" />
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">Simulate Regime</button>
+          <button type="button" id="reset-btn" class="btn btn-secondary">Reset Baseline</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Right Panel: 5 Multi-Target Outputs & Benchmark Table -->
+    <section class="analytics-column" aria-labelledby="outcomes-title">
+      <h2 id="outcomes-title" class="section-heading">Predicted Multi-Target Economic Outcomes</h2>
+
+      <div class="kpi-grid">
+        <article class="card kpi-card">
+          <span class="kpi-label">1. Import Demand</span>
+          <p class="kpi-value" id="out-demand">742,500 MT</p>
+          <small class="kpi-sub" id="delta-demand">0.0% vs baseline</small>
+        </article>
+
+        <article class="card kpi-card">
+          <span class="kpi-label">2. Domestic Retail Price</span>
+          <p class="kpi-value" id="out-retail">₹104.80 / kg</p>
+          <small class="kpi-sub" id="delta-retail">Consumer edible oil index</small>
+        </article>
+
+        <article class="card kpi-card">
+          <span class="kpi-label">3. Farmer Income Index</span>
+          <p class="kpi-value" id="out-farmer">108.4</p>
+          <small class="kpi-sub" id="delta-farmer">Domestic FFB realization</small>
+        </article>
+
+        <article class="card kpi-card">
+          <span class="kpi-label">4. Govt. Tariff Revenue</span>
+          <p class="kpi-value" id="out-revenue">₹865.4 Cr</p>
+          <small class="kpi-sub" id="delta-revenue">Monthly customs collection</small>
+        </article>
+
+        <article class="card kpi-card risk-card" id="risk-card">
+          <span class="kpi-label">5. Volatility Risk Probability</span>
+          <p class="kpi-value" id="out-risk">24.0%</p>
+          <small class="kpi-sub" id="risk-status">Low Market Stress</small>
+        </article>
+      </div>
+
+      <!-- Interactive Canvas Trend Chart -->
+      <div class="card chart-card">
+        <div class="chart-header">
+          <h3>Simulated 6-Period Landed Cost & Demand Trajectory</h3>
+          <button type="button" id="export-csv-btn" class="btn btn-outline">Export CSV</button>
+        </div>
+        <canvas id="trajectory-chart" width="720" height="220" aria-label="Tariff trajectory chart"></canvas>
+      </div>
+
+      <!-- Model Benchmark Comparison -->
+      <div class="card table-card">
+        <h3>Comparative Model Benchmarks (24 Engineered Features)</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Model Architecture</th>
+                <th>Accuracy (%)</th>
+                <th>MAE</th>
+                <th>RMSE</th>
+                <th>R² Score</th>
+              </tr>
+            </thead>
+            <tbody id="benchmark-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
